@@ -2,6 +2,8 @@ import { useRouter } from 'expo-router'
 import { useEffect } from 'react'
 import { Text } from 'react-native'
 import { useUser } from '../../hooks/useUser'
+import ThemedView from '../ThemedView'
+import ThemedLoader from '../ThemedLoader'
 
 const UserOnly = ({ children }) => {
   const { user, authChecked } = useUser()
@@ -17,7 +19,7 @@ const UserOnly = ({ children }) => {
   // show loader while we wait for auth to be checked, or while redirecting if user becomes null
   if (!authChecked || user) {
     return (
-      <Text>Loading</Text>
+        <ThemedLoader />
     )
   }
   
